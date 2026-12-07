@@ -56,6 +56,10 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .soon b{display:block;color:var(--ink);font:800 20px var(--display);margin-bottom:4px}
 
 .sig{text-align:center;color:var(--muted);font:700 11px/1 var(--body);letter-spacing:.3em;padding-block:48px 8px;opacity:.6}
+/* ;) */
+#nksk{display:inline-block;padding:14px 18px;margin:-14px -18px;cursor:default;user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:color .2s,text-shadow .2s,transform .15s}
+#nksk:active{transform:scale(.94)}
+#nksk.go{color:var(--hl);text-shadow:0 0 14px var(--hl)}
 
 @media (max-width:560px){
   header{padding-block:calc(26px + env(safe-area-inset-top,0px)) 8px;gap:8px}
@@ -99,7 +103,7 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 
   <main id="sections"></main>
 
-  <footer class="sig">NKSK</footer>
+  <footer class="sig"><span id="nksk">NKSK</span></footer>
 </div>
 
 <script>
@@ -165,6 +169,21 @@ document.getElementById("sections").innerHTML = `
   </section>`;
 document.getElementById("count").innerHTML =
   `<span>${ITEMS.length} ${ITEMS.length < 5 ? "témata" : "témat"}</span><span>${subjects.length} ${subjects.length < 5 ? "předměty" : "předmětů"}</span>`;
+
+/* Tajný vchod: 5× rychle ťukni na NKSK dole */
+(function(){
+  const el = document.getElementById("nksk"), NEED = 5;
+  let taps = 0, reset = null;
+  el.addEventListener("click", () => {
+    taps++;
+    clearTimeout(reset);
+    reset = setTimeout(() => { taps = 0; el.style.color = ""; }, 1500);
+    if (taps < NEED){ el.style.color = `color-mix(in srgb, var(--hl) ${taps / NEED * 100}%, var(--muted))`; return; }
+    taps = 0; clearTimeout(reset); el.style.color = "";
+    el.classList.add("go");
+    setTimeout(() => { location.href = "https://n1kisek.github.io/Fuchsig/"; }, 450);
+  });
+})();
 </script>
 </body>
 </html>
