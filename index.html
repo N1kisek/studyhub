@@ -28,12 +28,25 @@ header{padding-block:calc(48px + env(safe-area-inset-top,0px)) 28px;display:grid
 .eyebrow{font:600 12px/1.4 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 h1{font:800 clamp(38px,8vw,68px)/.95 var(--display);margin:0;letter-spacing:-.02em;text-wrap:balance}
 .lead{color:var(--muted);margin:0;max-width:52ch}
-.count{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.count{display:flex;gap:8px;flex-wrap:wrap}
 .count span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font:700 13px var(--body);font-variant-numeric:tabular-nums}
 
-section{display:grid;gap:12px;padding-block:18px}
-h2{font:700 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0;display:flex;align-items:center;gap:12px}
-h2::after{content:"";flex:1;height:1px;background:var(--line)}
+/* quick jump to a category */
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.jump a{border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;border-radius:999px;padding:8px 16px;font:700 14px var(--body);transition:background .15s,color .15s,border-color .15s}
+.jump a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (hover:hover){.jump a:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}}
+/* categories: title row, then cards */
+section{display:grid;gap:14px;padding-block:18px;scroll-margin-top:12px}
+section + section{margin-top:28px;padding-top:40px;border-top:1px solid var(--line)}
+.intro{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 16px}
+.kicker{font:700 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+h2{font:800 clamp(26px,4.5vw,36px)/1.05 var(--display);margin:0;letter-spacing:-.01em;text-wrap:balance}
+.intro p.sub{color:var(--muted);margin:6px 0 0;font-size:15px;max-width:52ch}
+.card,.soon{animation:rise .45s cubic-bezier(.3,.8,.3,1) both}
+.grid > :nth-child(2){animation-delay:.05s}.grid > :nth-child(3){animation-delay:.1s}
+.grid > :nth-child(4){animation-delay:.15s}.grid > :nth-child(n+5){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
 
 .card{display:grid;grid-template-rows:auto 1fr;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;color:inherit;text-decoration:none;transition:border-color .15s, transform .15s}
@@ -66,7 +79,10 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
   h1{font-size:clamp(34px,10vw,44px)}
   .lead{font-size:15px}
   .count{display:none}
+  h2{font-size:24px}
+  .intro p.sub{font-size:14px}
   section{padding-block:12px;gap:10px}
+  section + section{margin-top:18px;padding-top:28px}
   .grid{grid-template-columns:1fr;gap:10px}
   /* compact horizontal cards: picture left, text right */
   .card{grid-template-rows:none;grid-template-columns:112px minmax(0,1fr);border-radius:16px;min-height:132px}
@@ -89,16 +105,16 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
   .card{grid-template-columns:88px minmax(0,1fr)}
   .title{font-size:18px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <span class="eyebrow">Rozcestník na učení</span>
-    <h1>Poznávačky a slepé mapy</h1>
+    <span class="eyebrow">NKSK</span>
+    <h1>Rozcestník na učení</h1>
     <p class="lead">Vyber, co se chceš učit. Všechno má kvíz i přehled na prohlížení.</p>
-    <div class="count" id="count"></div>
+    <nav class="jump" aria-label="Kategorie"><a href="#pisemky">Písemky</a><a href="#maturita">Maturitní četba</a></nav>
   </header>
 
   <main id="sections"></main>
@@ -107,11 +123,11 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 </div>
 
 <script>
-/* ===== Tady přidávej další poznávačky a mapy =====
-   subject = předmět (žlutý štítek na kartě), img = náhled ve složce img/ */
+/* ===== Tady přidávej další věci na učení =====
+   tab = "pisemky" (nahoře) nebo "maturita" (dole), subject = předmět (žlutý štítek), img = náhled v tomhle repu */
 const ITEMS = [
   {
-    subject: "Biologie",
+    tab: "pisemky", subject: "Biologie",
     title: "Poznávačka ryb",
     desc: "Sladkovodní ryby našich vod. Píšeš celý název podle obrázku.",
     url: "https://n1kisek.github.io/poznavacka-ryby/",
@@ -120,7 +136,7 @@ const ITEMS = [
     modes: ["Kvíz", "Kartičky", "Atlas"]
   },
   {
-    subject: "Biologie",
+    tab: "pisemky", subject: "Biologie",
     title: "Poznávačka hub",
     desc: "Houby našich lesů. Píšeš název podle fotky, běží ti čas.",
     url: "https://n1kisek.github.io/poznavacka-hub/",
@@ -129,7 +145,7 @@ const ITEMS = [
     modes: ["Kvíz", "Kartičky", "Seznam"]
   },
   {
-    subject: "Biologie",
+    tab: "pisemky", subject: "Biologie",
     title: "Poznávačka měkkýšů",
     desc: "Plži, mlži a hlavonožci. Napíšeš název a vybereš skupinu.",
     url: "https://n1kisek.github.io/mekkysi-quiz/",
@@ -138,37 +154,72 @@ const ITEMS = [
     modes: ["Kvíz", "Kartičky", "Seznam"]
   },
   {
-    subject: "Zeměpis",
+    tab: "pisemky", subject: "Zeměpis",
     title: "Slepá mapa Ameriky",
     desc: "Severní a Jižní Amerika: řeky, pohoří, ostrovy, města a další.",
     url: "https://n1kisek.github.io/slepa-mapa-amerika/",
     img: "mapa.webp",
     count: "157 pojmů",
     modes: ["Co to je?", "Najdi na mapě", "Přehled"]
+  },
+  {
+    tab: "maturita", subject: "Čeština · četba",
+    title: "Revizor",
+    desc: "N. V. Gogol. Satirická komedie o úplatných úřednících a domnělém revizorovi.",
+    url: "https://n1kisek.github.io/maturitni-cetba/kniha.html?id=revizor",
+    img: "revizor.svg",
+    count: "1836",
+    modes: ["Rozbor", "Děj", "Postavy", "Kvíz", "K ústní"]
   }
 ];
 
+const TABS = {
+  pisemky: {
+    kicker: "Písemky",
+    title: "Poznávačky a slepé mapy",
+    sub: "Biologie a zeměpis: kvízy, kartičky a přehledy.",
+    soon: "Nové poznávačky a mapy přibudou sem.",
+    word: n => n === 1 ? "téma" : n < 5 ? "témata" : "témat"
+  },
+  maturita: {
+    kicker: "Maturita",
+    title: "Maturitní četba",
+    sub: "Rozbory knih, kvízy a otázky k ústní zkoušce.",
+    soon: "Další knihy přibudou sem.",
+    word: n => n === 1 ? "kniha" : n < 5 ? "knihy" : "knih"
+  }
+};
+
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const subjects = [...new Set(ITEMS.map(i => i.subject))];
-document.getElementById("sections").innerHTML = `
-  <section aria-label="Všechno">
-    <h2>Všechno na učení</h2>
-    <div class="grid">
-      ${ITEMS.map(i => `
-        <a class="card" href="${esc(i.url)}">
-          <div class="thumb" style="background-image:url('${esc(i.img)}')" role="img" aria-label="Náhled: ${esc(i.title)}"></div>
-          <div class="body">
-            <span class="subj">${esc(i.subject)}</span>
-            <div class="top"><p class="title">${esc(i.title)}</p><span class="go" aria-hidden="true">→</span></div>
-            <p class="desc">${esc(i.desc)}</p>
-            <div class="tags"><span class="n">${esc(i.count)}</span>${i.modes.map(m => `<span>${esc(m)}</span>`).join("")}</div>
-          </div>
-        </a>`).join("")}
-      <div class="soon"><div><b>Brzy další</b>Nové poznávačky a mapy přibudou sem.</div></div>
-    </div>
-  </section>`;
-document.getElementById("count").innerHTML =
-  `<span>${ITEMS.length} ${ITEMS.length < 5 ? "témata" : "témat"}</span><span>${subjects.length} ${subjects.length < 5 ? "předměty" : "předmětů"}</span>`;
+const word = (n, a, b, c) => n === 1 ? a : n < 5 ? b : c;
+document.getElementById("sections").innerHTML = Object.entries(TABS).map(([tab, T]) => {
+  const items = ITEMS.filter(i => i.tab === tab);
+  const subjects = [...new Set(items.map(i => i.subject))];
+  const count = `<span>${items.length} ${T.word(items.length)}</span>` +
+    (tab === "pisemky" ? `<span>${subjects.length} ${word(subjects.length, "předmět", "předměty", "předmětů")}</span>` : "");
+  return `
+    <section id="${tab}" aria-label="${esc(T.title)}">
+      <div class="intro">
+        <div><p class="kicker">${esc(T.kicker)}</p><h2>${esc(T.title)}</h2><p class="sub">${esc(T.sub)}</p></div>
+        <div class="count">${count}</div>
+      </div>
+      <div class="grid">
+        ${items.map(i => `
+          <a class="card" href="${esc(i.url)}">
+            <div class="thumb" style="background-image:url('${esc(i.img)}')" role="img" aria-label="Náhled: ${esc(i.title)}"></div>
+            <div class="body">
+              <span class="subj">${esc(i.subject)}</span>
+              <div class="top"><p class="title">${esc(i.title)}</p><span class="go" aria-hidden="true">→</span></div>
+              <p class="desc">${esc(i.desc)}</p>
+              <div class="tags"><span class="n">${esc(i.count)}</span>${i.modes.map(m => `<span>${esc(m)}</span>`).join("")}</div>
+            </div>
+          </a>`).join("")}
+        <div class="soon"><div><b>Brzy další</b>${esc(T.soon)}</div></div>
+      </div>
+    </section>`;
+}).join("");
+// "Zpět" from a book links to #maturita: jump there once the cards exist
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 
 /* Tajný vchod: 5× rychle ťukni na NKSK dole */
 (function(){
