@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#f4efe6"/>
+  <g transform="rotate(-4 320 180)">
+    <rect x="214" y="34" width="216" height="300" rx="8" fill="#000" opacity=".18" transform="translate(8 10)"/>
+    <rect x="214" y="34" width="216" height="300" rx="8" fill="#23284a"/>
+    <rect x="214" y="34" width="18" height="300" rx="4" fill="#191d37"/>
+    <rect x="248" y="58" width="160" height="252" fill="none" stroke="#e8c26a" stroke-width="2"/>
+    <rect x="256" y="66" width="144" height="236" fill="none" stroke="#e8c26a" stroke-width="1" opacity=".6"/>
+    <text x="328" y="120" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" letter-spacing="2" fill="#e8c26a">K. H. MÁCHA</text>
+    <line x1="290" y1="138" x2="366" y2="138" stroke="#e8c26a" stroke-width="1.5"/>
+    <text x="328" y="192" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="bold" fill="#f4efe6">MÁJ</text>
+    <line x1="290" y1="212" x2="366" y2="212" stroke="#e8c26a" stroke-width="1.5"/>
+    <!-- crescent moon over the lake -->
+    <g transform="translate(328 256)" fill="none" stroke="#e8c26a" stroke-width="2" stroke-linecap="round">
+      <path d="M6 -24 A16 16 0 1 0 6 4 A12 12 0 1 1 6 -24 Z" fill="#e8c26a" stroke="none"/>
+      <path d="M-34 16 Q-26 11 -18 16 T-2 16 T14 16 T30 16"/>
+      <path d="M-26 26 Q-18 21 -10 26 T6 26 T22 26"/>
+    </g>
+  </g>
+</svg>
